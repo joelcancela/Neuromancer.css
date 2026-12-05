@@ -15,7 +15,7 @@
  */
 
 /* Google Fonts are SIL OFL 1.1; font files are served by Google, not redistributed here. */
-@import url("https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&family=Rajdhani:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Teko:wght@500&display=swap");
 
 :root {
   /* Palette de marque : jaune = accent/titres, turquoise = action principale/focus */
@@ -45,15 +45,19 @@
   --sf-glow: 0 0 0 1px rgba(0, 240, 255, .2) inset, 0 0 26px rgba(0, 240, 255, .16), 0 0 52px rgba(252, 238, 10, .06);
   --sf-glow-hover: 0 0 0 1px rgba(0, 240, 255, .4) inset, 0 0 32px rgba(0, 240, 255, .28), 0 0 52px rgba(252, 238, 10, .1);
   --sf-hud-border: 1px solid var(--sf-border-hud);
-  /* Rajdhani for display headings; Oxanium for interface and body text. */
-  --sf-font-display: "Rajdhani", "Oxanium", system-ui, sans-serif;
-  --sf-font: "Oxanium", system-ui, sans-serif;
-  /* Calibrage typographique : échelle de x-height (font-size-adjust), graisses variables Oxanium, interlettrage des titres. */
+  /* Teko for headings; Rajdhani for interface and body text. */
+  --sf-font-display: "Teko", system-ui, sans-serif;
+  --sf-font: "Rajdhani", system-ui, sans-serif;
+  /* Nearest visual weight matches: Teko 500 for Refinery 25 Semi-Bold; see README for Rajdhani mapping. */
+  /* Calibrage typographique : échelle de x-height (font-size-adjust), graisses et interlettrage des titres. */
   --sf-fsa: .446;
   --sf-fsa-display: .495;
-  --sf-w-regular: 280;
-  --sf-w-medium: 430;
-  --sf-w-bold: 570;
+  --sf-w-thin: 300;
+  --sf-w-regular: 400;
+  --sf-w-medium: 500;
+  --sf-w-bold: 600;
+  --sf-w-heavy: 700;
+  --sf-w-display: 500;
   --sf-ls-display: -.08em;
 
   /* Variables Bootstrap 5 : sans effet en BS4 (pas de variables CSS), donc inoffensives */
@@ -96,7 +100,7 @@ b, strong { font-weight: var(--sf-w-bold) !important; }
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--sf-font-display);
   font-size-adjust: var(--sf-fsa-display);
-  font-weight: 600;
+  font-weight: var(--sf-w-display);
   text-transform: uppercase;
   letter-spacing: calc(.04em + var(--sf-ls-display));
   color: var(--sf-fg);
@@ -188,7 +192,7 @@ hr { border-color: var(--sf-border); opacity: 1; }
 }
 /* .bg-dark est aussi en !important ; deux classes gardent le fond de la navbar. */
 .navbar.bg-dark { background: var(--sf-bar) !important; }
-.navbar-brand { font-family: var(--sf-font-display); font-size-adjust: var(--sf-fsa-display); font-weight: 600; text-transform: uppercase; letter-spacing: calc(.12em + var(--sf-ls-display)); color: var(--sf-yellow) !important; }
+.navbar-brand { font-family: var(--sf-font-display); font-size-adjust: var(--sf-fsa-display); font-weight: var(--sf-w-display); text-transform: uppercase; letter-spacing: calc(.12em + var(--sf-ls-display)); color: var(--sf-yellow) !important; }
 .navbar .nav-link, .navbar-nav .nav-link { /* !important : battre .navbar-dark .nav-link / .navbar-light .nav-link */
   color: var(--sf-fg-secondary) !important; text-transform: uppercase; font-weight: var(--sf-w-bold); letter-spacing: .06em;
   border-bottom: 2px solid transparent;
@@ -229,7 +233,7 @@ label {
 .dropdown-item { color: var(--sf-fg-secondary); text-transform: uppercase; font-weight: var(--sf-w-bold); letter-spacing: .04em; }
 .dropdown-item:hover, .dropdown-item:focus, .dropdown-item.active { background: rgba(0, 240, 255, .12); color: var(--sf-turquoise); }
 .dropdown-divider { border-color: var(--sf-border); }
-.dropdown-header { color: var(--sf-yellow); font-family: var(--sf-font-display); font-size-adjust: var(--sf-fsa-display); letter-spacing: calc(.08em + var(--sf-ls-display)); text-transform: uppercase; }
+.dropdown-header { color: var(--sf-yellow); font-family: var(--sf-font-display); font-size-adjust: var(--sf-fsa-display); font-weight: var(--sf-w-display); letter-spacing: calc(.08em + var(--sf-ls-display)); text-transform: uppercase; }
 
 /* Pagination. `border-radius: 0 !important` : BS5 applique des rayons par :first-child/:last-child plus spécifiques. */
 .pagination { gap: .45rem; }
