@@ -247,7 +247,7 @@ label {
 
 /* Neuromancer utilities: library-specific classes, independent of Bootstrap. */
 .sf-glow { box-shadow: var(--sf-glow); }
-.sf-label { font-size: .7rem; font-weight: var(--sf-w-medium); letter-spacing: .08em; text-transform: uppercase; color: var(--sf-muted); }
+.sf-label { font-size: 1rem; font-weight: var(--sf-w-medium); letter-spacing: .08em; text-transform: uppercase; color: var(--sf-muted); }
 /* Texte blanc cerné de noir (lisible sur image) ; le stroke est dessiné derrière le remplissage */
 .sf-text-outline { color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 0 2px #000; }
 /* Lien/texte de pied de page : petit, majuscule, jaune au survol */
