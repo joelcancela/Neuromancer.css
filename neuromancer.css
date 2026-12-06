@@ -124,7 +124,7 @@ hr { border-color: var(--sf-border); opacity: 1; }
   letter-spacing: .04em;
   border: 0;
   border-radius: 0;
-  padding-bottom: calc(.375rem + 4px); /* compense visuellement le coin coupé : le texte paraît sinon trop bas */
+  padding-bottom: calc(.375rem + 1px); /* compense visuellement le coin coupé : le texte paraît sinon trop bas */
   transition: color .25s, background .25s;
 }
 /* Glitch au survol : tremblement + fond qui clignote ; --sf-gb = fond au repos */
