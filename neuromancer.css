@@ -15,7 +15,7 @@
  */
 
 /* Google Fonts are SIL OFL 1.1; font files are served by Google, not redistributed here. */
-@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Teko:wght@500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Science+Gothic:wdth,wght@50..100,100..900&display=swap");
 
 :root {
   /* Palette de marque : jaune = accent/titres, turquoise = action principale/focus */
@@ -45,20 +45,17 @@
   --nmc-glow: 0 0 0 1px rgba(0, 240, 255, .2) inset, 0 0 26px rgba(0, 240, 255, .16), 0 0 52px rgba(252, 238, 10, .06);
   --nmc-glow-hover: 0 0 0 1px rgba(0, 240, 255, .4) inset, 0 0 32px rgba(0, 240, 255, .28), 0 0 52px rgba(252, 238, 10, .1);
   --nmc-hud-border: 1px solid var(--nmc-border-hud);
-  /* Teko for headings; Rajdhani for interface and body text. */
-  --nmc-font-display: "Teko", system-ui, sans-serif;
+  /* Science Gothic for headings; Rajdhani for interface and body text. */
+  --nmc-font-display: "Science Gothic", system-ui, sans-serif;
   --nmc-font: "Rajdhani", system-ui, sans-serif;
-  /* Nearest visual weight matches: Teko 500 for Refinery 25 Semi-Bold; see README for Rajdhani mapping. */
-  /* Calibrage typographique : échelle de x-height (font-size-adjust), graisses et interlettrage des titres. */
-  --nmc-fsa: .446;
-  --nmc-fsa-display: .495;
+  /* Nearest visual weight matches: Science Gothic 375 for display text; see README for Rajdhani mapping. */
   --nmc-w-thin: 300;
   --nmc-w-regular: 400;
   --nmc-w-medium: 500;
   --nmc-w-bold: 600;
   --nmc-w-heavy: 700;
-  --nmc-w-display: 500;
-  --nmc-ls-display: -.08em;
+  --nmc-w-display: 375;
+  --nmc-ls-display: .033em;
 
   /* Variables Bootstrap 5 : sans effet en BS4 (pas de variables CSS), donc inoffensives */
   --bs-body-bg: var(--nmc-bg);
@@ -90,22 +87,21 @@ body {
   background-attachment: fixed;
   color: var(--nmc-fg);
   font-family: var(--nmc-font);
-  font-size-adjust: var(--nmc-fsa);
   font-weight: var(--nmc-w-regular);
 }
-button, input, select, textarea, optgroup { font-size-adjust: var(--nmc-fsa); }
+button, input, select, textarea, optgroup { font-family: inherit; }
 b, strong { font-weight: var(--nmc-w-bold) !important; }
 .form-control { font-weight: var(--nmc-w-regular); }
 /* Headings use the display face. Small labels can opt into --nmc-font if they look uneven. */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--nmc-font-display);
-  font-size-adjust: var(--nmc-fsa-display);
   font-weight: var(--nmc-w-display);
+  font-stretch: 50%;
   text-transform: uppercase;
-  letter-spacing: calc(.04em + var(--nmc-ls-display));
+  letter-spacing: var(--nmc-ls-display);
   color: var(--nmc-fg);
 }
-h1 { color: var(--nmc-yellow); letter-spacing: calc(.08em + var(--nmc-ls-display)); }
+h1 { color: var(--nmc-yellow); }
 a { color: var(--nmc-turquoise); transition: color .15s; }
 a:hover { color: var(--nmc-yellow); text-decoration: none; }
 hr { border-color: var(--nmc-border); opacity: 1; }
@@ -192,7 +188,7 @@ hr { border-color: var(--nmc-border); opacity: 1; }
 }
 /* .bg-dark est aussi en !important ; deux classes gardent le fond de la navbar. */
 .navbar.bg-dark { background: var(--nmc-bar) !important; }
-.navbar-brand { font-family: var(--nmc-font-display); font-size-adjust: var(--nmc-fsa-display); font-weight: var(--nmc-w-display); text-transform: uppercase; letter-spacing: calc(.12em + var(--nmc-ls-display)); color: var(--nmc-yellow) !important; }
+.navbar-brand { font-family: var(--nmc-font-display); font-stretch: 50%; font-weight: var(--nmc-w-display); text-transform: uppercase; letter-spacing: var(--nmc-ls-display); color: var(--nmc-yellow) !important; }
 .navbar .nav-link, .navbar-nav .nav-link { /* !important : battre .navbar-dark .nav-link / .navbar-light .nav-link */
   color: var(--nmc-fg-secondary) !important; text-transform: uppercase; font-weight: var(--nmc-w-bold); letter-spacing: .06em;
   border-bottom: 2px solid transparent;
@@ -233,7 +229,7 @@ label {
 .dropdown-item { color: var(--nmc-fg-secondary); text-transform: uppercase; font-weight: var(--nmc-w-bold); letter-spacing: .04em; }
 .dropdown-item:hover, .dropdown-item:focus, .dropdown-item.active { background: rgba(0, 240, 255, .12); color: var(--nmc-turquoise); }
 .dropdown-divider { border-color: var(--nmc-border); }
-.dropdown-header { color: var(--nmc-yellow); font-family: var(--nmc-font-display); font-size-adjust: var(--nmc-fsa-display); font-weight: var(--nmc-w-display); letter-spacing: calc(.08em + var(--nmc-ls-display)); text-transform: uppercase; }
+.dropdown-header { color: var(--nmc-yellow); font-family: var(--nmc-font-display); font-stretch: 50%; font-weight: var(--nmc-w-display); letter-spacing: var(--nmc-ls-display); text-transform: uppercase; }
 
 /* Pagination. `border-radius: 0 !important` : BS5 applique des rayons par :first-child/:last-child plus spécifiques. */
 .pagination { gap: .45rem; }

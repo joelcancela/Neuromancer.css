@@ -12,7 +12,7 @@ Load it after Bootstrap. Colors, glow, typography and spacing live in `--nmc-*` 
 
 ## Fonts
 
-Teko (headings) and Rajdhani (text) are loaded from Google Fonts with an `@import` at the top of `neuromancer.css`. The closest visual matches found from side-by-side WOFF2 samples are Teko 500 for Refinery 25 Semi-Bold, and these Rajdhani weights for Blender Pro: 100 → 300, 400 → 400, 500 → 500, 700 → 600 and 900 → 700. The families have different shapes, so these are approximate weight matches rather than exact equivalents. No font file is stored in this repository. To avoid the request to Google, remove the `@import` and self-host both families under the same names.
+Science Gothic (headings) and Rajdhani (text) are loaded from Google Fonts with an `@import` at the top of `neuromancer.css`. Display text uses Science Gothic weight 375, 50% stretch and 0.033em letter spacing. Rajdhani weights for Blender Pro remain: 100 → 300, 400 → 400, 500 → 500, 700 → 600 and 900 → 700. The families have different shapes, so these are approximate weight matches rather than exact equivalents. No font file is stored in this repository. To avoid the request to Google, remove the `@import` and self-host both families under the same names.
 
 ## What is themed
 
@@ -23,4 +23,4 @@ Teko (headings) and Rajdhani (text) are loaded from Google Fonts with an `@impor
 
 ## License
 
-[MIT](LICENSE). Teko and Rajdhani are distributed by Google Fonts under the SIL Open Font License 1.1 and keep their own terms.
+[MIT](LICENSE). Science Gothic and Rajdhani are distributed by Google Fonts under the SIL Open Font License 1.1 and keep their own terms.
