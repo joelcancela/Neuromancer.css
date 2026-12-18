@@ -300,6 +300,14 @@ a.nmc-link-caps:hover { color: var(--nmc-yellow); text-decoration: none; }
 .nmc-filter[aria-pressed="true"], .nmc-filter.active { border-color: var(--nmc-turquoise); color: var(--nmc-turquoise); }
 .nmc-filter:focus-visible { outline: 2px solid var(--nmc-turquoise); outline-offset: 2px; }
 
+/* Clipped inline text badge/trigger shape. */
+.nmc-trigger {
+  display: inline-block;
+  padding: 0.1em 0.75em;
+  vertical-align: middle;
+  clip-path: polygon(6.4% 10%, 93.6% 10%, 93.6% 19.3%, 96.7% 28.8%, 96.7% 71.2%, 93.6% 80.7%, 93.6% 90%, 6.4% 90%, 6.4% 80.7%, 3.3% 71.2%, 3.3% 28.8%, 6.4% 19.3%);
+}
+
 /* Chip "notch" (coin haut-droit coupé). Structure obligatoire : <span class="nmc-chip-wrap"><span class="nmc-chip">..</span></span>.
    Le contour de 1.5px est un drop-shadow sur le WRAPPER : sur l'élément clippé lui-même, le clip-path le rognerait.
    Couleur via --chip-color (style="--chip-color: var(--nmc-yellow)") ; .nmc-chip-filled = chip plein au lieu de contour. */
