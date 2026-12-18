@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neuromancer CSS Preview</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css">
+  <link rel="stylesheet" href="neuromancer.css">
+  <style>
+    body { min-height: 100vh; }
+    .preview { max-width: 1180px; margin: auto; padding: 2rem 1.5rem 3rem; }
+    .eyebrow { color: var(--nmc-turquoise); font-size: .75rem; letter-spacing: .16em; }
+    .hero { padding: 2rem 0 1.5rem; }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1; }
+    .hero p { max-width: 38rem; color: var(--nmc-fg-secondary); }
+    .showcase-panel { height: 100%; padding: 1.25rem; }
+    .sample-card { padding: 1rem; border: var(--nmc-hud-border); background: rgba(0,0,15,.55); }
+    .sample-art { min-height: 155px; display: grid; place-items: center; margin-bottom: 1rem; color: var(--nmc-turquoise); font-size: 4rem; background: linear-gradient(135deg, rgba(0,240,255,.16), rgba(252,238,10,.08)); }
+    .form-control { max-width: 100%; }
+    .pagination { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="#">NMC / 06</a>
+      <div class="navbar-nav ms-auto flex-row gap-3">
+        <a class="nav-link active" href="#">Components</a>
+        <a class="nav-link" href="#">Utilities</a>
+      </div>
+    </div>
+  </nav>
+  <main class="preview">
+    <header class="hero">
+      <div class="eyebrow mb-3">BOOTSTRAP 4 / 5 THEME</div>
+      <h1>Interface<br>from the future.</h1>
+      <p class="mt-3 mb-4">A dark HUD system with sharp geometry, electric color, and subtle motion.</p>
+      <button class="btn btn-info me-2">Initialize</button>
+      <button class="btn btn-outline-secondary">View modules</button>
+    </header>
+    <div class="row g-4">
+      <div class="col-md-7">
+        <section class="nmc-panel showcase-panel">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 mb-0">Featured unit</h2>
+            <span class="nmc-chip-wrap"><span class="nmc-chip nmc-chip-filled">ONLINE</span></span>
+          </div>
+          <div class="sample-card card-hover">
+            <div class="sample-art">✳</div>
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h3 class="h5 mb-1">Neon interface</h3>
+                <p class="text-muted mb-0">Panel · media · status</p>
+              </div>
+              <div class="d-flex gap-2">
+                <span class="nmc-trigger" style="background:var(--nmc-green);color:var(--nmc-black)">ACTIVE</span>
+                <span class="nmc-effect" style="background:var(--nmc-yellow);color:var(--nmc-black)">WAITING</span>
+              </div>
+            </div>
+          </div>
+          <div class="alert mt-3 mb-0" role="alert">System ready — all channels nominal.</div>
+        </section>
+      </div>
+      <div class="col-md-5">
+        <section class="nmc-panel showcase-panel">
+          <h2 class="h4 mb-3">Controls</h2>
+          <div class="d-flex gap-2 mb-4">
+            <button class="nmc-filter" aria-pressed="true">All systems</button>
+            <button class="nmc-filter" aria-pressed="false">Alerts</button>
+          </div>
+          <label for="access-code" class="form-label">Access code</label>
+          <input id="access-code" class="form-control mb-4" placeholder="Enter code">
+          <h3 class="h6 mb-3">Navigation</h3>
+          <ul class="pagination">
+            <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+            <li class="page-item active"><a class="page-link" href="#">01</a></li>
+            <li class="page-item"><a class="page-link" href="#">02</a></li>
+            <li class="page-item"><a class="page-link" href="#">›</a></li>
+          </ul>
+          <div class="nmc-box mt-4">Reusable HUD utility panel</div>
+        </section>
+      </div>
+    </div>
+    <footer class="nmc-footer mt-4 py-3 px-3 d-flex justify-content-between">
+      <span class="nmc-link-caps">Neuromancer CSS</span>
+      <span class="text-muted">THEME MODULE / 2.0.6</span>
+    </footer>
+  </main>
+</body>
+</html>

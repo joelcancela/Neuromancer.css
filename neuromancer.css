@@ -39,6 +39,8 @@
   --nmc-fg-dim: rgba(255, 255, 255, .5);
   --nmc-muted: #9ba3ae;
   --nmc-danger: #f75049;
+  --nmc-green: #33A94C;
+  --nmc-pink: #ED3193;
   /* Taille du coin coupé des boutons ; redéfinie localement (ex. .btn-sm) */
   --nmc-cut: 15px;
   /* Halo des panneaux : liseré intérieur + lueur turquoise + lueur jaune diffuse ; -hover = plus intense */
