@@ -300,12 +300,20 @@ a.nmc-link-caps:hover { color: var(--nmc-yellow); text-decoration: none; }
 .nmc-filter[aria-pressed="true"], .nmc-filter.active { border-color: var(--nmc-turquoise); color: var(--nmc-turquoise); }
 .nmc-filter:focus-visible { outline: 2px solid var(--nmc-turquoise); outline-offset: 2px; }
 
-/* Clipped inline text badge/trigger shape. */
-.nmc-trigger {
+/* Clipped inline text badge/trigger shapes. */
+.nmc-trigger,
+.nmc-effect {
   display: inline-block;
-  padding: 0.1em 0.75em;
   vertical-align: middle;
+  font-weight: var(--nmc-w-bold);
+}
+.nmc-trigger {
   clip-path: polygon(6.4% 10%, 93.6% 10%, 93.6% 19.3%, 96.7% 28.8%, 96.7% 71.2%, 93.6% 80.7%, 93.6% 90%, 6.4% 90%, 6.4% 80.7%, 3.3% 71.2%, 3.3% 28.8%, 6.4% 19.3%);
+  padding: 0.1em 0.75em;
+}
+.nmc-effect {
+  clip-path: polygon(97.06% 21.77%, 97.06% 10%, 2.94% 10%, 2.94% 21.77%, 5.71% 31.18%, 5.71% 71.17%, 2.94% 80.62%, 2.94% 90%, 97.06% 90%, 97.06% 78.27%, 94.29% 71.17%, 94.29% 31.18%);
+  padding: 0.1em 0.45em;
 }
 
 /* Chip "notch" (coin haut-droit coupé). Structure obligatoire : <span class="nmc-chip-wrap"><span class="nmc-chip">..</span></span>.
