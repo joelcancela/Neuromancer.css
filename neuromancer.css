@@ -228,9 +228,10 @@ hr { border-color: var(--nmc-border); opacity: 1; }
 select.form-control { border-color: var(--nmc-turquoise); font-size: var(--nmc-font-size-bold); font-weight: var(--nmc-w-bold); letter-spacing: var(--nmc-ls-bold); color-scheme: dark; }
 select option, select optgroup { background: var(--nmc-black); color: var(--nmc-fg); }
 .form-control:disabled, .form-control[readonly] { background: var(--nmc-muted-bg); opacity: .6; }
-label {
-  font-family: var(--nmc-font); font-size: .75rem; font-weight: var(--nmc-w-medium); text-transform: uppercase; letter-spacing: .08em; color: var(--nmc-muted);
+label, .nmc-label {
+  font-family: var(--nmc-font); font-weight: var(--nmc-w-medium); text-transform: uppercase; color: var(--nmc-muted);
 }
+label { font-size: .75rem; }
 
 /* Utilitaires de fond utilisés ; navbar/footer reprennent leur fond propre ci-dessous. */
 .bg-dark, .bg-light { background: var(--nmc-muted-bg) !important; color: var(--nmc-fg) !important; }
@@ -254,7 +255,7 @@ label {
 
 /* Neuromancer utilities: library-specific classes, independent of Bootstrap. */
 .nmc-glow { box-shadow: var(--nmc-glow); }
-.nmc-label { font-size: 1rem; font-weight: var(--nmc-w-medium); text-transform: uppercase; color: var(--nmc-muted); }
+.nmc-label { font-size: 1rem; }
 /* Texte blanc cerné de noir (lisible sur image) ; le stroke est dessiné derrière le remplissage */
 .nmc-text-outline { color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 0 2px #000; }
 /* Lien/texte de pied de page : petit, majuscule, jaune au survol */
