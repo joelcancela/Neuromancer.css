@@ -5,7 +5,7 @@ A cyberpunk look for Bootstrap: black, turquoise and yellow, clipped corners, HU
 ## Usage
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/joelcancela/Neuromancer.css@v2.0.2/neuromancer.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/joelcancela/Neuromancer.css@v2.0.3/neuromancer.css">
 ```
 
 Load it after Bootstrap. Colors, glow, typography and spacing live in `--nmc-*` custom properties on `:root`, so they can be overridden.
@@ -19,7 +19,7 @@ Science Gothic (headings) and Chakra Petch (main text) are loaded from Google Fo
 - The Bootstrap components used by the projects: buttons, navbar, modals, forms, dropdowns, pagination, alerts and the Bootstrap 4 `.jumbotron`.
 - Button variants in use are `.btn-info`, `.btn-light`, `.btn-danger` and `.btn-outline-secondary`. Buttons use a clipped lower-right corner; the outline uses an inset pseudo-element because `clip-path` clips ordinary borders and shadows.
 - Reusable classes: `.nmc-panel`, `.nmc-card`, `.nmc-filter`, `.nmc-chip`, `.nmc-box`, `.nmc-footer`, `.nmc-accent`, `.nmc-title-bar`, `.nmc-glow`, `.nmc-label`, `.nmc-text-outline` and `.nmc-link-caps`.
-- Native `<label>` elements share the theme's label typography; use `.nmc-label` for equivalent styling on non-label elements.
+- Native `<label>` elements and `.nmc-label` share the theme's label typography and sizing; use `.nmc-label` on non-label elements.
 - `prefers-reduced-motion` turns off the transitions and animations.
 
 ## License
