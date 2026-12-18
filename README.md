@@ -12,7 +12,7 @@ Load it after Bootstrap. Colors, glow, typography and spacing live in `--nmc-*` 
 
 ## Fonts
 
-Science Gothic (headings) and Chakra Petch (main text) are loaded from Google Fonts with an `@import` at the top of `neuromancer.css`. Display text keeps Science Gothic weight 375, 50% stretch and 0.033em letter spacing. Chakra Petch uses weight 400, 0.857em size and 0.009em letter spacing by default; bold text uses weight 700, 0.854em size and 0.001em letter spacing. No font file is stored in this repository. To avoid the request to Google, remove the `@import` and self-host both families under the same names.
+Science Gothic (headings) and Chakra Petch (main text) are loaded from Google Fonts with an `@import` at the top of `neuromancer.css`. Display text keeps Science Gothic weight 375, 50% stretch and 0.033em letter spacing. Chakra Petch uses weight 400, 0.857rem size and 0.009em letter spacing by default; bold text uses weight 700, 0.854rem size and 0.001em letter spacing. No font file is stored in this repository. To avoid the request to Google, remove the `@import` and self-host both families under the same names.
 
 ## What is themed
 

@@ -49,8 +49,8 @@
   --nmc-font-display: "Science Gothic", system-ui, sans-serif;
   --nmc-font: "Chakra Petch", system-ui, sans-serif;
   /* Science Gothic 375 for display text; Chakra Petch 400/700 for main/bold text. */
-  --nmc-font-size-main: .857em;
-  --nmc-font-size-bold: .854em;
+  --nmc-font-size-main: .857rem;
+  --nmc-font-size-bold: .854rem;
   --nmc-ls-main: .009em;
   --nmc-ls-bold: .001em;
   --nmc-w-thin: 300;
@@ -254,7 +254,7 @@ label {
 
 /* Neuromancer utilities: library-specific classes, independent of Bootstrap. */
 .nmc-glow { box-shadow: var(--nmc-glow); }
-.nmc-label { font-size: 1rem; font-weight: var(--nmc-w-medium); letter-spacing: .08em; text-transform: uppercase; color: var(--nmc-muted); }
+.nmc-label { font-size: 1rem; font-weight: var(--nmc-w-medium); text-transform: uppercase; color: var(--nmc-muted); }
 /* Texte blanc cerné de noir (lisible sur image) ; le stroke est dessiné derrière le remplissage */
 .nmc-text-outline { color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 0 2px #000; }
 /* Lien/texte de pied de page : petit, majuscule, jaune au survol */
