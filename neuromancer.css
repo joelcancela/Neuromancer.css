@@ -25,6 +25,7 @@
   --nmc-black: #00000f;
   --nmc-bg: #00000f;
   --nmc-card: #08081a;
+  --nmc-grey: #c6c7c8;
   --nmc-panel: rgba(10, 12, 22, .78);
   --nmc-muted-bg: #14141f;
   /* Bordures : neutre, champs de formulaire, contour "HUD" turquoise discret des panneaux */
@@ -142,7 +143,7 @@ hr { border-color: var(--nmc-border); opacity: 1; }
 .btn-danger { --nmc-gb: var(--nmc-danger); }
 .btn:hover { animation: nmc-glitch-shake .25s ease 1, nmc-glitch-bg .25s ease 1; }
 /* Le focus passe par outline (jaune) car box-shadow serait rogné par le clip-path */
-.btn:focus, .btn.focus, .btn:focus-visible { box-shadow: none; outline: 2px solid var(--nmc-yellow); outline-offset: 2px; }
+.btn:focus, .btn.focus, .btn:focus-visible { background: var(--nmc-grey); box-shadow: none; color: var(--nmc-black); outline: 2px solid var(--nmc-yellow); outline-offset: 2px; }
 /* Variantes utilisées : info, light et danger. Au survol, info/light deviennent translucides. */
 .btn-info { background: var(--nmc-turquoise); color: var(--nmc-black); }
 .btn-info:hover, .btn-info:focus, .btn-info:active { background: rgba(0, 240, 255, .12); color: var(--nmc-turquoise); }
