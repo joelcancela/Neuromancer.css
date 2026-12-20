@@ -2,13 +2,13 @@
  * Neuromancer CSS - a cyberpunk-styled theme (black, turquoise, yellow); load after Bootstrap 4.x or 5.x.
  * Tokens and components use original CSS implementations and target classes common to BS4 and BS5.
  *
- * Organisation du fichier :
- *   1. Font import + tokens (:root)     5. Formulaires, alertes
- *   2. Base (body, titres, liens)       6. Dropdowns, pagination
- *   3. Boutons                          7. Utilitaires .nmc-* (hors Bootstrap)
- *   4. Panneaux HUD, navbar             8. Animations / reduced-motion
+ * File organization:
+ *   1. Font import + tokens (:root)     5. Forms and alerts
+ *   2. Base (body, headings, links)     6. Dropdowns and pagination
+ *   3. Buttons                          7. .nmc-* utilities
+ *   4. HUD panels and navbar            8. Animations and reduced motion
  *
- * Conventions :
+ * Conventions:
  *   - Shared colors and effects live in --nmc-* tokens.
  *   - !important is limited to Bootstrap utility overrides and documented where used.
  *   - clip-path clips borders and shadows; see the outline-button and chip workarounds below.
@@ -18,23 +18,23 @@
 @import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Science+Gothic:wdth,wght@50..100,100..900&display=swap");
 
 :root {
-  /* Palette de marque : jaune = accent/titres, turquoise = action principale/focus */
+  /* Brand palette: yellow for accents and headings; turquoise for primary actions and focus. */
   --nmc-yellow: #fcee0a;
   --nmc-turquoise: #00f0ff;
-  /* Surfaces : fond de page, carte opaque (modales, menus), panneau translucide, gris de remplissage */
+  /* Surfaces: page background, opaque cards and menus, translucent panels, and muted fills. */
   --nmc-black: #00000f;
   --nmc-bg: #00000f;
   --nmc-card: #08081a;
   --nmc-grey: #c6c7c8;
   --nmc-panel: rgba(10, 12, 22, .78);
   --nmc-muted-bg: #14141f;
-  /* Bordures : neutre, champs de formulaire, contour "HUD" turquoise discret des panneaux */
+  /* Borders: neutral borders, form inputs, and subtle turquoise HUD outlines. */
   --nmc-border: #202a33;
   --nmc-border-input: #1d242b;
   --nmc-border-hud: rgba(0, 240, 255, .18);
-  /* Fond des barres fixes (navbar, .nmc-footer) : noir translucide */
+  /* Fixed-bar background for the navbar and footer: translucent black. */
   --nmc-bar: rgba(0, 0, 15, .88);
-  /* Texte : plein, secondaire (nav), atténué (placeholders, inactif), gris neutre */
+  /* Text colors: primary, secondary navigation, dim placeholders and disabled text, and muted grey. */
   --nmc-fg: #fff;
   --nmc-fg-secondary: rgba(255, 255, 255, .8);
   --nmc-fg-dim: rgba(255, 255, 255, .5);
@@ -42,9 +42,9 @@
   --nmc-danger: #f75049;
   --nmc-green: #33A94C;
   --nmc-pink: #ED3193;
-  /* Taille du coin coupé des boutons ; redéfinie localement (ex. .btn-sm) */
+  /* Size of the clipped button corner; overridden locally, for example by .btn-sm. */
   --nmc-cut: 15px;
-  /* Halo des panneaux : liseré intérieur + lueur turquoise + lueur jaune diffuse ; -hover = plus intense */
+  /* Panel glow: inner rim, turquoise glow, and soft yellow halo; -hover is more intense. */
   --nmc-glow: 0 0 0 1px rgba(0, 240, 255, .2) inset, 0 0 26px rgba(0, 240, 255, .16), 0 0 52px rgba(252, 238, 10, .06);
   --nmc-glow-hover: 0 0 0 1px rgba(0, 240, 255, .4) inset, 0 0 32px rgba(0, 240, 255, .28), 0 0 52px rgba(252, 238, 10, .1);
   --nmc-hud-border: 1px solid var(--nmc-border-hud);
@@ -62,7 +62,7 @@
   --nmc-w-display: 375;
   --nmc-ls-display: .033em;
 
-  /* Variables Bootstrap 5 : sans effet en BS4 (pas de variables CSS), donc inoffensives */
+  /* Bootstrap 5 variables; they have no effect in BS4 because it does not define CSS variables. */
   --bs-body-bg: var(--nmc-bg);
   --bs-body-color: var(--nmc-fg);
   --bs-border-color: var(--nmc-border);
@@ -73,16 +73,16 @@
   --bs-font-sans-serif: var(--nmc-font);
 }
 
-/* Coin inférieur droit coupé (signature du thème). clip-path rogne aussi border/box-shadow/outline. */
+/* Clipped lower-right corner (theme signature). clip-path also clips borders, shadows, and outlines. */
 .btn {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--nmc-cut)), calc(100% - var(--nmc-cut)) 100%, 0 100%);
 }
 .btn-sm { --nmc-cut: 10px; }
 
 /* Base */
-html { color-scheme: dark; } /* scrollbars, <select> et contrôles natifs en thème sombre */
-/* 3 calques de fond : lignes de balayage (.03), halo turquoise en haut à droite, halo jaune en bas à gauche, puis couleur unie.
-   Un projet qui veut son propre fond doit redéclarer tout `background` (la forme courte réinitialise les calques). */
+html { color-scheme: dark; } /* Applies the dark theme to scrollbars and native controls such as <select>. */
+/* Three background layers: scan lines, a turquoise halo at the upper right, a yellow halo at the lower left, and the base color.
+   Projects with a custom background must replace the complete `background` shorthand. */
 body {
   background:
     repeating-linear-gradient(to bottom, rgba(255, 255, 255, .03) 0, rgba(255, 255, 255, .03) 1px, transparent 3px, transparent 6px),
@@ -123,7 +123,7 @@ hr { border-color: var(--nmc-border); opacity: 1; }
 ::-webkit-scrollbar-thumb { background: var(--nmc-border); }
 ::-webkit-scrollbar-thumb:hover { background: var(--nmc-turquoise); }
 
-/* Boutons */
+/* Buttons */
 .btn {
   font-family: var(--nmc-font);
   font-size: var(--nmc-font-size-bold);
@@ -132,17 +132,17 @@ hr { border-color: var(--nmc-border); opacity: 1; }
   letter-spacing: var(--nmc-ls-bold);
   border: 0;
   border-radius: 0;
-  padding-bottom: calc(.375rem + 1px); /* compense visuellement le coin coupé : le texte paraît sinon trop bas */
+  padding-bottom: calc(.375rem + 1px); /* Visually compensate for the clipped corner so the text does not appear too low. */
   transition: color .25s, background .25s;
 }
-/* Glitch au survol : tremblement + fond qui clignote ; --nmc-gb = fond au repos */
+/* Hover glitch: shake and flashing background; --nmc-gb is the resting background. */
 .btn { --nmc-gb: var(--nmc-turquoise); }
 .btn-light { --nmc-gb: rgba(255, 255, 255, .08); }
 .btn-danger { --nmc-gb: var(--nmc-danger); }
 .btn:hover { animation: nmc-glitch-shake .25s ease 1, nmc-glitch-bg .25s ease 1; }
-/* Le focus passe par outline (jaune) car box-shadow serait rogné par le clip-path */
+/* Use a yellow outline for focus because box-shadow would be clipped by the button shape. */
 .btn:focus, .btn.focus, .btn:focus-visible { background: var(--nmc-grey); box-shadow: none; color: var(--nmc-black); outline: 2px solid var(--nmc-yellow); outline-offset: 2px; }
-/* Variantes utilisées : info, light et danger. Au survol, info/light deviennent translucides. */
+/* Button variants: info, light, and danger. Info and light become translucent on hover. */
 .btn-info { background: var(--nmc-turquoise); color: var(--nmc-black); }
 .btn-info:hover, .btn-info:focus, .btn-info:active { background: rgba(0, 240, 255, .12); color: var(--nmc-turquoise); }
 .btn-light { background: rgba(255, 255, 255, .08); color: var(--nmc-fg); }
@@ -151,11 +151,11 @@ hr { border-color: var(--nmc-border); opacity: 1; }
 .btn-danger:hover { background: rgba(247, 80, 73, .15); color: var(--nmc-danger); }
 .btn-outline-secondary {
   --nmc-oc: var(--nmc-yellow);
-  position: relative; isolation: isolate; box-shadow: none; /* isolation: le ::before z-index:-1 reste au-dessus du fond du bouton */
+  position: relative; isolation: isolate; box-shadow: none; /* Keeps ::before at z-index:-1 above the button background. */
   background: var(--nmc-oc); color: var(--nmc-oc); --nmc-gb: var(--nmc-oc);
 }
-/* Contour = fond coloré + ::before noir inset de 1px (un box-shadow/border serait rogné par le clip-path).
-   Le "+ 1px" dans le polygone recale la diagonale intérieure pour que le trait garde ~1px d'épaisseur. */
+/* Outline implementation: colored background plus a 1px inset black ::before layer.
+   Adding 1px to the inner polygon keeps the outline approximately 1px thick. */
 .btn-outline-secondary::before {
   content: ""; position: absolute; inset: 1px; z-index: -1; background: var(--nmc-black);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--nmc-cut) + 1px), calc(100% - var(--nmc-cut) + 1px) 100%, 0 100%);
@@ -165,7 +165,7 @@ hr { border-color: var(--nmc-border); opacity: 1; }
 .btn-outline-secondary:hover::before { opacity: 0; }
 .btn.disabled, .btn:disabled { background: rgba(255, 255, 255, .14); color: var(--nmc-fg-dim); box-shadow: none; opacity: 1; animation: none; }
 
-/* Panneaux "HUD" : modales, .jumbotron (BS4 only), .nmc-panel. */
+/* HUD panels: modals, .jumbotron (BS4 only), and .nmc-panel. */
 .modal-content, .nmc-panel, .jumbotron {
   background: var(--nmc-panel);
   border: var(--nmc-hud-border);
@@ -175,7 +175,7 @@ hr { border-color: var(--nmc-border); opacity: 1; }
   backdrop-filter: blur(10px);
 }
 .nmc-panel, .jumbotron { box-shadow: var(--nmc-glow); }
-/* Carte interactive : se soulève et s'illumine au survol */
+/* Interactive card: lift and glow on hover. */
 .card-hover { transition: transform .15s, border-color .15s, box-shadow .25s; }
 .card-hover:hover {
   transform: translateY(-3px); border-color: var(--nmc-turquoise);
@@ -186,11 +186,11 @@ hr { border-color: var(--nmc-border); opacity: 1; }
 .modal-header, .modal-footer { border-color: var(--nmc-border-hud); }
 .modal-header { border-bottom: 1px solid var(--nmc-yellow); }
 .modal-backdrop { background: var(--nmc-black); }
-.close, .btn-close { color: var(--nmc-yellow); text-shadow: none; opacity: 1; cursor: pointer; } /* cursor : un <a class="close"> sans href aurait le curseur par défaut */
-/* BS5 : la croix est un SVG noir en background ; invert -> blanc puis sepia/hue-rotate -> jaune (BS4 utilise la couleur du texte) */
+.close, .btn-close { color: var(--nmc-yellow); text-shadow: none; opacity: 1; cursor: pointer; } /* Restore the pointer cursor for close links that lack an href. */
+/* BS5 renders the close icon as a black background SVG; filters convert it to yellow. BS4 uses text color instead. */
 .btn-close { filter: invert(1) sepia(1) saturate(8) hue-rotate(10deg); }
 
-/* Navbar. !important : Bootstrap impose .bg-dark/.bg-light (et .navbar-dark) avec !important sur la navbar. */
+/* Navbar: !important overrides Bootstrap's .bg-dark, .bg-light, and .navbar-dark rules. */
 .navbar {
   background: var(--nmc-bar) !important;
   border-bottom: 1px solid var(--nmc-border-hud);
@@ -198,23 +198,23 @@ hr { border-color: var(--nmc-border); opacity: 1; }
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
-/* .bg-dark est aussi en !important ; deux classes gardent le fond de la navbar. */
+/* .bg-dark is also !important; this selector preserves the navbar background for both utility combinations. */
 .navbar.bg-dark { background: var(--nmc-bar) !important; }
 .navbar-brand { font-family: var(--nmc-font-display); font-stretch: 50%; font-weight: var(--nmc-w-display); text-transform: uppercase; letter-spacing: var(--nmc-ls-display); color: var(--nmc-yellow) !important; }
-.navbar .nav-link, .navbar-nav .nav-link { /* !important : battre .navbar-dark .nav-link / .navbar-light .nav-link */
+.navbar .nav-link, .navbar-nav .nav-link { /* !important: override .navbar-dark .nav-link and .navbar-light .nav-link. */
   color: var(--nmc-fg-secondary) !important; font-size: var(--nmc-font-size-bold); text-transform: uppercase; font-weight: var(--nmc-w-bold); letter-spacing: var(--nmc-ls-bold);
   border-bottom: 2px solid transparent;
 }
 .navbar .nav-link:hover, .navbar .nav-link.active, .navbar .active > .nav-link { color: var(--nmc-yellow) !important; border-bottom-color: var(--nmc-yellow); }
 .navbar-toggler { border-color: var(--nmc-yellow); border-radius: 0; }
-/* Icône hamburger jaune : SVG explicite (un filtre sur l'icône blanche de Bootstrap rendrait du noir).
-   La variable --bs-navbar-toggler-icon-bg couvre BS5 ; background-image direct couvre BS4. */
+/* Yellow hamburger icon: an explicit SVG avoids a filter that would turn it black.
+   --bs-navbar-toggler-icon-bg covers BS5; direct background-image covers BS4. */
 .navbar .navbar-toggler-icon {
   --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23fcee0a' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
   background-image: var(--bs-navbar-toggler-icon-bg);
 }
 
-/* Formulaires. Focus : anneau en deux box-shadow (2px noir puis 2px turquoise) pour imiter un "ring-offset". */
+/* Forms: the focus ring uses two box shadows (2px black, then 2px turquoise) to mimic a ring offset. */
 .form-control {
   background: var(--nmc-black); color: var(--nmc-fg);
   border: 1px solid var(--nmc-border-input); border-radius: 0;
@@ -225,7 +225,7 @@ hr { border-color: var(--nmc-border); opacity: 1; }
   border-color: var(--nmc-border-input); outline: 0;
   box-shadow: 0 0 0 2px var(--nmc-black), 0 0 0 4px var(--nmc-turquoise);
 }
-/* `select option` : sans fond explicite, la liste native s'ouvre blanche sur Windows et devient illisible. */
+/* Native option menus need an explicit background; otherwise Windows may open a white menu with poor contrast. */
 select.form-control { border-color: var(--nmc-turquoise); font-size: var(--nmc-font-size-bold); font-weight: var(--nmc-w-bold); letter-spacing: var(--nmc-ls-bold); color-scheme: dark; }
 select option, select optgroup { background: var(--nmc-black); color: var(--nmc-fg); }
 .form-control:disabled, .form-control[readonly] { background: var(--nmc-muted-bg); opacity: .6; }
@@ -233,7 +233,7 @@ label, .nmc-label {
   font-family: var(--nmc-font); font-size: 1rem; font-weight: var(--nmc-w-medium); text-transform: uppercase; color: var(--nmc-muted);
 }
 
-/* Utilitaires de fond utilisés ; navbar/footer reprennent leur fond propre ci-dessous. */
+/* Shared background utility; the navbar and footer define their own backgrounds below. */
 .bg-dark, .bg-light { background: var(--nmc-muted-bg) !important; color: var(--nmc-fg) !important; }
 
 /* Dropdowns */
@@ -243,32 +243,32 @@ label, .nmc-label {
 .dropdown-divider { border-color: var(--nmc-border); }
 .dropdown-header { color: var(--nmc-yellow); font-family: var(--nmc-font-display); font-stretch: 50%; font-weight: var(--nmc-w-display); letter-spacing: var(--nmc-ls-display); text-transform: uppercase; }
 
-/* Pagination. `border-radius: 0 !important` : BS5 applique des rayons par :first-child/:last-child plus spécifiques. */
+/* Pagination: !important overrides the more specific radii BS5 applies to :first-child and :last-child. */
 .pagination { gap: .45rem; }
 .page-link { min-width: 2.35rem; text-align: center; background: var(--nmc-panel); border-color: var(--nmc-border); color: var(--nmc-fg); border-radius: 0 !important; font-size: var(--nmc-font-size-bold); font-weight: var(--nmc-w-bold); letter-spacing: var(--nmc-ls-bold); }
 .page-link:hover { background: rgba(0, 240, 255, .08); color: var(--nmc-yellow); border-color: var(--nmc-turquoise); }
 .page-item.active .page-link { background: var(--nmc-turquoise); border-color: var(--nmc-turquoise); color: var(--nmc-black); }
 .page-item.disabled .page-link { background: transparent; color: var(--nmc-fg-dim); border-color: var(--nmc-border); }
 
-/* Alertes */
+/* Alerts */
 .alert { border-radius: 0; border: 1px solid var(--nmc-border-hud); border-left: 3px solid var(--nmc-turquoise); background: var(--nmc-panel); color: var(--nmc-fg); }
 
 /* Neuromancer utilities: library-specific classes, independent of Bootstrap. */
 .nmc-glow { box-shadow: var(--nmc-glow); }
-/* Texte blanc cerné de noir (lisible sur image) ; le stroke est dessiné derrière le remplissage */
+/* Black-bordered white text for readability over images; the stroke is painted behind the fill. */
 .nmc-text-outline { color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 0 2px #000; }
-/* Lien/texte de pied de page : petit, majuscule, jaune au survol */
+/* Compact uppercase footer text and links; turn yellow on hover. */
 .nmc-link-caps { color: var(--nmc-fg-secondary); font-family: var(--nmc-font); font-size: var(--nmc-font-size-bold); font-weight: var(--nmc-w-bold); letter-spacing: var(--nmc-ls-bold); text-transform: uppercase; text-decoration: none; }
 a.nmc-link-caps:hover { color: var(--nmc-yellow); text-decoration: none; }
 .nmc-title-bar { border-left: 4px solid var(--nmc-yellow); padding-left: .75rem; }
-/* Bloc encadré discret : fin contour HUD, liseré jaune à gauche, fond très légèrement éclairci (mentions légales, encarts) */
+/* Subtle boxed content: HUD border, yellow left accent, and a slightly elevated background. */
 .nmc-box { border: var(--nmc-hud-border); border-left: 3px solid var(--nmc-yellow); border-radius: 0; background: rgba(255, 255, 255, .03); padding: 1rem 1.25rem; }
-/* Pied de page : même fond que la navbar + filet supérieur. !important comme .navbar, pour battre un éventuel .bg-dark. */
+/* Footer: same translucent bar as the navbar, plus a top border. !important overrides an existing .bg-dark rule. */
 .nmc-footer { background: var(--nmc-bar) !important; border-top: var(--nmc-hud-border); }
-/* Mot mis en avant dans un titre ou une marque (ex. le "Sky" d'un logo en deux mots) */
+/* Accent word for headings or brands, such as a highlighted name in a logo. */
 .nmc-accent { color: var(--nmc-turquoise); }
-/* Carte HUD : tuile = .nmc-card > .nmc-card__media + .card-body (panneau HUD avec halo).
-   overflow:hidden + backdrop-filter : ne pas l'utiliser autour d'éléments position:fixed ou de popups (ils seraient rognés/recadrés). */
+/* HUD card structure: .nmc-card > .nmc-card__media + .card-body, with a soft panel glow.
+   overflow:hidden plus backdrop-filter will clip fixed-position elements and popups inside the card. */
 .nmc-card {
   position: relative; overflow: hidden; display: flex; flex-direction: column; height: 100%;
   background: var(--nmc-panel); border: var(--nmc-hud-border); border-radius: 0; color: var(--nmc-fg);
@@ -280,17 +280,17 @@ a.nmc-link-caps:hover { color: var(--nmc-yellow); text-decoration: none; }
 .nmc-card__media { position: relative; overflow: hidden; background: rgba(0, 0, 15, .4); }
 .nmc-card__media img { display: block; width: 100%; transition: transform .3s; }
 .nmc-card:hover .nmc-card__media img { transform: scale(1.05); }
-.nmc-card__media::before { /* scanbeam : bande lumineuse qui balaie l'image (animée via `top`, voir @keyframes nmc-scanline) */
+.nmc-card__media::before { /* Scanning beam that sweeps over the image using the nmc-scanline keyframes. */
   content: ""; position: absolute; left: 0; right: 0; top: -220px; height: 220px; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, transparent 0%, rgba(0, 240, 255, .12) 45%, transparent 100%);
   animation: nmc-scanline 6.5s linear infinite;
 }
-.nmc-card__media::after { /* scanlines : fines lignes horizontales en mix-blend-mode overlay */
+.nmc-card__media::after { /* Fine horizontal scan lines in overlay blend mode. */
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .35; mix-blend-mode: overlay;
   background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .035), rgba(255, 255, 255, .035) 1px, transparent 3px, transparent 6px);
 }
 
-/* Bouton filtre à bascule (.nmc-filter + aria-pressed / .active) */
+/* Toggle filter button: use .nmc-filter with aria-pressed or .active. */
 .nmc-filter {
   display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .8rem; background: transparent; cursor: pointer;
   border: 1px solid rgba(255, 255, 255, .14); border-radius: 0; color: var(--nmc-fg-dim);
@@ -317,9 +317,10 @@ a.nmc-link-caps:hover { color: var(--nmc-yellow); text-decoration: none; }
   padding: 0.1em 0.45em;
 }
 
-/* Chip "notch" (coin haut-droit coupé). Structure obligatoire : <span class="nmc-chip-wrap"><span class="nmc-chip">..</span></span>.
-   Le contour de 1.5px est un drop-shadow sur le WRAPPER : sur l'élément clippé lui-même, le clip-path le rognerait.
-   Couleur via --chip-color (style="--chip-color: var(--nmc-yellow)") ; .nmc-chip-filled = chip plein au lieu de contour. */
+/* Notched chip in the upper-right corner.
+   Required structure: <span class="nmc-chip-wrap"><span class="nmc-chip">..</span></span>.
+   The 1.5px outline is applied as drop-shadows to the wrapper because applying it to the clipped chip would be clipped too.
+   Set --chip-color with an inline style, for example "--chip-color: var(--nmc-yellow)"; .nmc-chip-filled makes the chip solid. */
 .nmc-chip-wrap {
   --chip-color: var(--nmc-turquoise); display: inline-flex;
   filter: drop-shadow(1.5px 0 0 var(--chip-color)) drop-shadow(-1.5px 0 0 var(--chip-color)) drop-shadow(0 1.5px 0 var(--chip-color)) drop-shadow(0 -1.5px 0 var(--chip-color));
@@ -345,7 +346,7 @@ a.nmc-link-caps:hover { color: var(--nmc-yellow); text-decoration: none; }
   76%, 99% { background-color: var(--nmc-yellow); }
 }
 
-/* Respect de prefers-reduced-motion : coupe toutes les transitions/animations de la lib (glitch, scanbeam...). */
+/* Respect prefers-reduced-motion: disable all library transitions and animations, including glitch and scan effects. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

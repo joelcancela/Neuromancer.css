@@ -5,7 +5,7 @@ A cyberpunk look for Bootstrap: black, turquoise and yellow, clipped corners, HU
 ## Usage
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/joelcancela/Neuromancer.css@v2.0.7/neuromancer.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/joelcancela/Neuromancer.css@v3.0.0/neuromancer.css">
 ```
 
 Load it after Bootstrap. Colors, glow, typography and spacing live in `--nmc-*` custom properties on `:root`, so they can be overridden.
