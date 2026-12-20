@@ -3,88 +3,298 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neuromancer CSS Preview</title>
+  <title>Neuromancer CSS Showcase</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css">
   <link rel="stylesheet" href="neuromancer.css">
   <style>
     body { min-height: 100vh; }
-    .preview { max-width: 1180px; margin: auto; padding: 2rem 1.5rem 3rem; }
+    .showcase { max-width: 1240px; margin: auto; padding: 2rem 1.5rem 4rem; }
     .eyebrow { color: var(--nmc-turquoise); font-size: .75rem; letter-spacing: .16em; }
-    .hero { padding: 2rem 0 1.5rem; }
+    .hero { padding: 2rem 0 2.5rem; }
     .hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1; }
-    .hero p { max-width: 38rem; color: var(--nmc-fg-secondary); }
-    .showcase-panel { height: 100%; padding: 1.25rem; }
-    .sample-card { padding: 1rem; border: var(--nmc-hud-border); background: rgba(0,0,15,.55); }
-    .sample-art { min-height: 155px; display: grid; place-items: center; margin-bottom: 1rem; color: var(--nmc-turquoise); font-size: 4rem; background: linear-gradient(135deg, rgba(0,240,255,.16), rgba(252,238,10,.08)); }
-    .form-control { max-width: 100%; }
-    .pagination { margin-bottom: 0; }
+    .hero p { max-width: 40rem; color: var(--nmc-fg-secondary); }
+    .demo-section { margin-top: 2.75rem; scroll-margin-top: 5rem; }
+    .demo-section > h2 { margin-bottom: 1.25rem; }
+    .demo-panel { padding: 1.25rem; }
+    .swatch { min-height: 3.75rem; display: flex; align-items: center; padding: .75rem; border: 1px solid var(--nmc-border-hud); }
+    .nmc-card__media img { height: 190px; object-fit: cover; }
+    .demo-card-body { padding: 1rem; }
+    .motion-sample { display: inline-block; padding: .5rem .75rem; border: 1px solid var(--nmc-border-hud); animation: nmc-scanline 6.5s linear infinite; }
+    .showcase-modal .modal-content { border: 1px solid var(--nmc-turquoise); }
+    .bootstrap-card-demo { max-width: 24rem; background: var(--nmc-card); color: var(--nmc-fg); }
+    @media (max-width: 575.98px) {
+      .showcase { padding-inline: 1rem; }
+      .button-grid .btn { flex: 1 1 45%; }
+    }
   </style>
 </head>
 <body>
-  <nav class="navbar navbar-expand">
+  <nav class="navbar navbar-expand-lg bg-dark">
     <div class="container-fluid px-4">
       <a class="navbar-brand" href="#">NMC / 06</a>
-      <div class="navbar-nav ms-auto flex-row gap-3">
-        <a class="nav-link active" href="#">Components</a>
-        <a class="nav-link" href="#">Utilities</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#showcase-nav" aria-controls="showcase-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="showcase-nav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#foundation">Foundation</a></li>
+          <li class="nav-item"><a class="nav-link" href="#components">Components</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><h6 class="dropdown-header">Showcase</h6></li>
+              <li><a class="dropdown-item" href="#surfaces">Surfaces</a></li>
+              <li><a class="dropdown-item" href="#utilities">Utilities</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item active" href="#accessibility">Accessibility</a></li>
+            </ul>
+          </li>
+        </ul>
       </div>
     </div>
   </nav>
-  <main class="preview">
-    <header class="hero">
-      <div class="eyebrow mb-3">BOOTSTRAP 4 / 5 THEME</div>
+
+  <main class="showcase">
+    <header class="hero" id="foundation">
+      <div class="eyebrow mb-3">BOOTSTRAP 4 / 5 · NEUROMANCER CSS 2.0.6</div>
       <h1>Interface<br>from the future.</h1>
-      <p class="mt-3 mb-4">A dark HUD system with sharp geometry, electric color, and subtle motion.</p>
-      <button class="btn btn-info me-2">Initialize</button>
-      <button class="btn btn-outline-secondary">View modules</button>
+      <p class="mt-3 mb-4">A complete tour of the themed Bootstrap components, dark HUD surfaces, sharp geometry, electric color, and utility classes.</p>
+      <a class="btn btn-info me-2 mb-2" href="#components">Explore components</a>
+      <button class="btn btn-outline-secondary mb-2" data-bs-toggle="modal" data-bs-target="#showcase-modal">Open modal</button>
+      <hr class="my-4">
+      <div class="row g-2">
+        <div class="col-6 col-md-3"><div class="swatch" style="background:var(--nmc-black)">Black <code class="ms-auto nmc-text-outline">--nmc-black</code></div></div>
+        <div class="col-6 col-md-3"><div class="swatch" style="background:var(--nmc-turquoise);color:var(--nmc-black)">Turquoise <code class="ms-auto nmc-text-outline">--nmc-turquoise</code></div></div>
+        <div class="col-6 col-md-3"><div class="swatch" style="background:var(--nmc-yellow);color:var(--nmc-black)">Yellow <code class="ms-auto nmc-text-outline">--nmc-yellow</code></div></div>
+        <div class="col-6 col-md-3"><div class="swatch" style="background:var(--nmc-green);color:var(--nmc-black)">Green <code class="ms-auto nmc-text-outline">--nmc-green</code></div></div>
+        <div class="col-6 col-md-3"><div class="swatch" style="background:var(--nmc-pink);color:var(--nmc-black)">Pink <code class="ms-auto nmc-text-outline">--nmc-pink</code></div></div>
+        <div class="col-6 col-md-3"><div class="swatch" style="background:var(--nmc-danger)">Danger <code class="ms-auto nmc-text-outline">--nmc-danger</code></div></div>
+        <div class="col-6 col-md-3"><div class="swatch bg-dark">Bootstrap <code class="ms-auto nmc-text-outline">.bg-dark</code></div></div>
+        <div class="col-6 col-md-3"><div class="swatch bg-light">Bootstrap <code class="ms-auto nmc-text-outline">.bg-light</code></div></div>
+      </div>
     </header>
-    <div class="row g-4">
-      <div class="col-md-7">
-        <section class="nmc-panel showcase-panel">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="h4 mb-0">Featured unit</h2>
-            <span class="nmc-chip-wrap"><span class="nmc-chip nmc-chip-filled">ONLINE</span></span>
-          </div>
-          <div class="sample-card card-hover">
-            <div class="sample-art">✳</div>
-            <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <h3 class="h5 mb-1">Neon interface</h3>
-                <p class="text-muted mb-0">Panel · media · status</p>
+
+    <section class="demo-section" id="components">
+      <h2>Buttons &amp; controls</h2>
+      <div class="nmc-panel demo-panel">
+        <p>Button variants, sizes, disabled state, and focus treatment. Hover buttons to see the glitch effect; tab to focus them.</p>
+        <div class="button-grid d-flex flex-wrap gap-2">
+          <button class="btn btn-info">Info</button>
+          <button class="btn btn-light">Light</button>
+          <button class="btn btn-danger">Danger</button>
+          <button class="btn btn-outline-secondary">Outline secondary</button>
+          <button class="btn btn-info btn-sm">Small button</button>
+          <button class="btn btn-info disabled" disabled>Disabled class/state</button>
+          <button class="btn btn-light focus">Focus class</button>
+        </div>
+        <hr>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <button class="nmc-filter" aria-pressed="true"><span aria-hidden="true">◉</span> All systems</button>
+          <button class="nmc-filter" aria-pressed="false"><span aria-hidden="true">!</span> Alerts</button>
+          <button class="nmc-filter active" aria-pressed="true">Active state</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="surfaces">
+      <h2>Panels, cards &amp; feedback</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <section class="nmc-panel demo-panel">
+            <h3 class="h4">HUD panel</h3>
+            <p class="text-muted">Panels, borders, glow, links, and typography are token-driven.</p>
+            <div class="nmc-card card-hover">
+              <div class="nmc-card__media">
+                <img alt="Abstract neon artwork with geometric shapes" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Crect width='1200' height='400' fill='%2308081a'/%3E%3Cpath d='M0 400 600 0l600 400z' fill='%2300f0ff' fill-opacity='.18'/%3E%3Ccircle cx='600' cy='200' r='100' fill='none' stroke='%23fcee0a' stroke-width='4'/%3E%3Cpath d='M600 70v260M470 200h260M510 110l180 180m0-180L510 290' stroke='%23ed3193' stroke-width='5'/%3E%3C/svg%3E">
               </div>
-              <div class="d-flex gap-2">
-                <span class="nmc-trigger" style="background:var(--nmc-green);color:var(--nmc-black)">ACTIVE</span>
-                <span class="nmc-effect" style="background:var(--nmc-yellow);color:var(--nmc-black)">WAITING</span>
+              <div class="demo-card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div>
+                    <h4 class="h5 mb-1">Neon interface</h4>
+                    <p class="text-muted mb-0">Hover to lift the card and scan its media.</p>
+                  </div>
+                  <span class="nmc-chip-wrap"><span class="nmc-chip nmc-chip-filled">ONLINE</span></span>
+                </div>
+                <a class="nmc-link-caps d-inline-block mt-3" href="#utilities">Inspect utilities →</a>
               </div>
             </div>
-          </div>
-          <div class="alert mt-3 mb-0" role="alert">System ready — all channels nominal.</div>
-        </section>
+            <div class="card bootstrap-card-demo mt-3">
+              <img class="card-img-top" alt="Abstract neon artwork preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Crect width='1200' height='400' fill='%2308081a'/%3E%3Cpath d='M0 400 600 0l600 400z' fill='%2300f0ff' fill-opacity='.18'/%3E%3Ccircle cx='600' cy='200' r='100' fill='none' stroke='%23fcee0a' stroke-width='4'/%3E%3Cpath d='M600 70v260M470 200h260M510 110l180 180m0-180L510 290' stroke='%23ed3193' stroke-width='5'/%3E%3C/svg%3E">
+              <div class="card-body">
+                <h4 class="card-title h5">Bootstrap card image</h4>
+                <p class="card-text text-muted mb-0">The themed <code>.card-img-top</code> keeps square corners.</p>
+              </div>
+            </div>
+            <div class="alert mt-3 mb-0" role="alert"><strong>System ready.</strong> All channels nominal.</div>
+          </section>
+        </div>
+        <div class="col-lg-5">
+          <section class="nmc-panel demo-panel">
+            <h3 class="h4">Modal &amp; legacy surface</h3>
+            <p>Bootstrap modal content, header/footer, close controls, and backdrop are themed.</p>
+            <button class="btn btn-info mb-4" data-bs-toggle="modal" data-bs-target="#showcase-modal">Launch modal</button>
+            <h4 class="h5">Bootstrap 4 jumbotron</h4>
+            <div class="jumbotron p-4">
+              <div class="d-flex justify-content-between align-items-start">
+                <h5 class="h5">Legacy HUD surface</h5>
+                <button class="close" type="button" aria-label="Close preview" style="border:0;background:transparent">×</button>
+              </div>
+              <p class="mb-0">The Bootstrap 4 <code>.jumbotron</code> class is supported.</p>
+            </div>
+          </section>
+        </div>
       </div>
-      <div class="col-md-5">
-        <section class="nmc-panel showcase-panel">
-          <h2 class="h4 mb-3">Controls</h2>
-          <div class="d-flex gap-2 mb-4">
-            <button class="nmc-filter" aria-pressed="true">All systems</button>
-            <button class="nmc-filter" aria-pressed="false">Alerts</button>
+    </section>
+
+    <section class="demo-section" id="forms">
+      <h2>Forms &amp; dropdowns</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <form class="nmc-panel demo-panel" onsubmit="return false">
+            <h3 class="h4">Control states</h3>
+            <div class="mb-3">
+              <label for="access-code" class="form-label">Access code</label>
+              <input id="access-code" class="form-control" placeholder="Focus to preview the ring">
+            </div>
+            <div class="mb-3">
+              <label for="channel-select" class="form-label">Channel</label>
+              <select id="channel-select" class="form-control">
+                <option>Secure / 01</option>
+                <option>Open / 02</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" class="form-control" rows="2" placeholder="Type a message"></textarea>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="readonly-input" class="form-label">Readonly</label>
+                <input id="readonly-input" class="form-control" value="Read-only channel" readonly>
+              </div>
+              <div class="col-md-6">
+                <label for="disabled-input" class="form-label">Disabled</label>
+                <input id="disabled-input" class="form-control" value="Offline" disabled>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-5">
+          <div class="nmc-panel demo-panel">
+            <h3 class="h4">Dropdown menu</h3>
+            <p>Menu, item hover/active, header, and divider styles.</p>
+            <div class="dropdown">
+              <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Open command menu</button>
+              <ul class="dropdown-menu mt-2">
+                <li><h6 class="dropdown-header">Operations</h6></li>
+                <li><a class="dropdown-item active" href="#forms">Active command</a></li>
+                <li><a class="dropdown-item" href="#utilities">Diagnostics</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#accessibility">Preferences</a></li>
+              </ul>
+            </div>
+            <div class="nmc-box mt-4">Use the menu or navigation dropdown to inspect interactive states.</div>
           </div>
-          <label for="access-code" class="form-label">Access code</label>
-          <input id="access-code" class="form-control mb-4" placeholder="Enter code">
-          <h3 class="h6 mb-3">Navigation</h3>
-          <ul class="pagination">
-            <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
-            <li class="page-item active"><a class="page-link" href="#">01</a></li>
-            <li class="page-item"><a class="page-link" href="#">02</a></li>
-            <li class="page-item"><a class="page-link" href="#">›</a></li>
-          </ul>
-          <div class="nmc-box mt-4">Reusable HUD utility panel</div>
-        </section>
+        </div>
       </div>
-    </div>
-    <footer class="nmc-footer mt-4 py-3 px-3 d-flex justify-content-between">
-      <span class="nmc-link-caps">Neuromancer CSS</span>
+    </section>
+
+    <section class="demo-section" id="utilities">
+      <h2>Neuromancer utilities</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="nmc-panel demo-panel">
+            <h3 class="nmc-title-bar h4">Title bar utility</h3>
+            <p><span class="nmc-accent">Accent text</span> · <span class="nmc-label">Reusable label</span> · <span class="nmc-glow px-2 py-1">Glow</span></p>
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+              <span class="nmc-trigger" style="background:var(--nmc-green);color:var(--nmc-black)">ACTIVE</span>
+              <span class="nmc-effect" style="background:var(--nmc-yellow);color:var(--nmc-black)">WAITING</span>
+              <span class="nmc-chip-wrap"><span class="nmc-chip">Outlined chip</span></span>
+              <span class="nmc-chip-wrap" style="--chip-color:var(--nmc-pink)"><span class="nmc-chip nmc-chip-filled">Filled chip</span></span>
+            </div>
+            <div class="nmc-box">HUD box with yellow side rule and a subtle surface.</div>
+            <div class="mt-4 p-3" style="background:linear-gradient(120deg,var(--nmc-turquoise),var(--nmc-pink));">
+              <span class="nmc-text-outline h3">Outlined over media</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="nmc-panel demo-panel">
+            <h3 class="h4">Type scale &amp; links</h3>
+            <h1 class="h2">Heading one</h1>
+            <h2 class="h3">Heading two</h2>
+            <h3 class="h4">Heading three</h3>
+            <p>Body copy with <strong>bold emphasis</strong>, a <a href="#components">themed link</a>, and <span class="text-muted">muted text</span>.</p>
+            <p><b>Bold text</b> · <span class="fw-bold">Bootstrap 5 bold utility</span> · <span class="font-weight-bold">Bootstrap 4 bold utility</span></p>
+            <p class="mb-0"><span class="nmc-link-caps">Caps utility</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="pagination">
+      <h2>Pagination &amp; accessibility</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="nmc-panel demo-panel">
+            <h3 class="h4">Page navigation</h3>
+            <nav aria-label="Showcase pagination">
+              <ul class="pagination">
+                <li class="page-item disabled"><a class="page-link" href="#" aria-disabled="true">‹</a></li>
+                <li class="page-item active"><a class="page-link" href="#" aria-current="page">01</a></li>
+                <li class="page-item"><a class="page-link" href="#">02</a></li>
+                <li class="page-item"><a class="page-link" href="#">03</a></li>
+                <li class="page-item"><a class="page-link" href="#">›</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="nmc-panel demo-panel" id="accessibility">
+            <h3 class="h4">Reduced motion</h3>
+            <p>Neuromancer disables transitions and animations when your system requests reduced motion.</p>
+            <div class="motion-sample mb-2">Animated scan sample</div>
+            <p class="mb-0">Current preference: <strong id="motion-status">checking…</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="nmc-footer mt-5 py-3 px-3 d-flex flex-wrap justify-content-between gap-2">
+      <a class="nmc-link-caps" href="#">Neuromancer CSS</a>
       <span class="text-muted">THEME MODULE / 2.0.6</span>
     </footer>
   </main>
+
+  <div class="modal fade showcase-modal" id="showcase-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h4" id="modal-title">Secure channel</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Modal content, backdrop, header, footer, and close control.</p>
+          <label for="modal-code" class="form-label">Confirmation code</label>
+          <input id="modal-code" class="form-control" placeholder="Enter code">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-info" data-bs-dismiss="modal">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionStatus = document.getElementById("motion-status");
+    const updateMotionStatus = () => {
+      motionStatus.textContent = motionPreference.matches ? "reduced motion is enabled" : "full motion";
+    };
+    updateMotionStatus();
+    motionPreference.addEventListener("change", updateMotionStatus);
+  </script>
 </body>
 </html>

@@ -16,7 +16,7 @@ Science Gothic (headings) and Chakra Petch (main text) are loaded from Google Fo
 
 ## What is themed
 
-The preview shows themed Bootstrap navigation, buttons, panels, cards, filters, forms, alerts, and pagination alongside Neuromancer utility classes.
+The interactive showcase covers the themed Bootstrap navigation, buttons, dropdowns, modals, surfaces, forms, alerts, and pagination, plus the Neuromancer utilities and reduced-motion behavior.
 
 ![Neuromancer CSS theme preview](assets/neuromancer-preview.png)
 
